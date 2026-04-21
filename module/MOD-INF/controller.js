@@ -23,8 +23,8 @@ LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
 OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
 SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,           
-DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY           
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
 THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
@@ -35,30 +35,12 @@ var html = "text/html";
 var encoding = "UTF-8";
 var ClientSideResourceManager = Packages.com.google.refine.ClientSideResourceManager;
 
-/*
- * Function invoked to initialize the extension.
- */
 function init() {
-  // Script files to inject into /project page
   ClientSideResourceManager.addPaths(
     "project/scripts",
     module,
     [
-      "scripts/project-injection.js"
+      "scripts/row-group-highlighter.js"
     ]
   );
-
-  // Style files to inject into /project page
-  ClientSideResourceManager.addPaths(
-    "project/styles",
-    module,
-    [
-      "styles/project-injection.css"
-    ]
-  );
-
-  // Here you can register all sorts of server-side components following the extension points listed in:
-  // https://openrefine.org/docs/technical-reference/writing-extensions#server-side-ajax-commands
 }
-
-

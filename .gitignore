@@ -4,6 +4,10 @@ module/MOD-INF/lib/
 target/
 test-output/
 
+# node
+node_modules/
+package-lock.json
+
 # editor files
 .idea/
 .classpath

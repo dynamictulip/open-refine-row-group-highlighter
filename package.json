@@ -1,0 +1,14 @@
+{
+  "name": "openrefine-row-group-highlighter",
+  "version": "0.1.0",
+  "description": "OpenRefine extension that groups row highlighting by sort value",
+  "scripts": {
+    "test": "jest"
+  },
+  "jest": {
+    "testMatch": ["**/tests/**/*.test.js"]
+  },
+  "devDependencies": {
+    "jest": "^29.0.0"
+  }
+}
