@@ -8,16 +8,14 @@ By default, OpenRefine alternates the `odd`/`even` row classes on every individu
 Example
 -------
 
-Given this data sorted by **item**:
+No sorting:
+![project with no sorting example](images/no-sorting.png)
 
-| row   | id | item   |
-| ----- | -- | ------ |
-| odd   | 1  | ball   |
-| odd   | 3  | ball   |
-| even  | 2  | basket |
-| odd   | 4  | ring   |
+Sorted by thing:
+![sorted by thing example](images/sorted-by-thing.png)
 
-Without the extension, each row would alternate individually regardless of value.
+Sorted by colour:
+![sorted by colour example](images/sorted-by-colour.png)
 
 Installation
 ------------
