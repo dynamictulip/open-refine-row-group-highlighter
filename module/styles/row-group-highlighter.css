@@ -1,0 +1,25 @@
+.column-header-title {
+  display: flex;
+  align-items: center;
+}
+
+button.row-group-sort-indicator {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 1em;
+  opacity: 0.25;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.row-group-sort-indicator.row-group-sort-indicator--active {
+  opacity: 0.7;
+}
+
+button.row-group-sort-indicator:hover {
+  opacity: 1;
+}

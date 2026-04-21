@@ -1,4 +1,4 @@
-const { computeRowParities } = require('../module/scripts/row-group-highlighter');
+const { computeRowParities, sortButtonState } = require('../module/scripts/row-group-highlighter');
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -24,6 +24,98 @@ function makeRecordRows(groups) {
   }
   return rows;
 }
+
+// ---------------------------------------------------------------------------
+// sortButtonState
+// ---------------------------------------------------------------------------
+
+describe('sortButtonState — no active sort on this column', () => {
+  test('shows neutral icon when criteria is empty', () => {
+    const state = sortButtonState('Name', []);
+    expect(state.icon).toBe('\u21C5');
+    expect(state.active).toBe(false);
+  });
+
+  test('shows neutral icon when a different column is sorted', () => {
+    const criteria = [{ column: 'Age', valueType: 'string', reverse: false, errorPosition: 1, blankPosition: 2 }];
+    const state = sortButtonState('Name', criteria);
+    expect(state.icon).toBe('\u21C5');
+    expect(state.active).toBe(false);
+  });
+
+  test('action is add with ascending criterion for this column', () => {
+    const state = sortButtonState('Name', []);
+    expect(state.action.type).toBe('add');
+    expect(state.action.criterion.column).toBe('Name');
+    expect(state.action.criterion.reverse).toBe(false);
+  });
+});
+
+describe('sortButtonState — column sorted ascending', () => {
+  const criterion = { column: 'Name', valueType: 'string', reverse: false, errorPosition: 1, blankPosition: 2 };
+
+  test('shows up arrow', () => {
+    expect(sortButtonState('Name', [criterion]).icon).toBe('\u25B2');
+  });
+
+  test('active is true', () => {
+    expect(sortButtonState('Name', [criterion]).active).toBe(true);
+  });
+
+  test('action is add with reverse toggled to true', () => {
+    const state = sortButtonState('Name', [criterion]);
+    expect(state.action.type).toBe('add');
+    expect(state.action.criterion.reverse).toBe(true);
+    expect(state.action.criterion.column).toBe('Name');
+  });
+
+  test('action criterion preserves other criterion properties', () => {
+    const state = sortButtonState('Name', [criterion]);
+    expect(state.action.criterion.valueType).toBe('string');
+    expect(state.action.criterion.errorPosition).toBe(1);
+    expect(state.action.criterion.blankPosition).toBe(2);
+  });
+});
+
+describe('sortButtonState — column sorted descending', () => {
+  const criterion = { column: 'Name', valueType: 'string', reverse: true, errorPosition: 1, blankPosition: 2 };
+
+  test('shows down arrow', () => {
+    expect(sortButtonState('Name', [criterion]).icon).toBe('\u25BC');
+  });
+
+  test('active is true', () => {
+    expect(sortButtonState('Name', [criterion]).active).toBe(true);
+  });
+
+  test('action is remove for this column', () => {
+    const state = sortButtonState('Name', [criterion]);
+    expect(state.action.type).toBe('remove');
+    expect(state.action.column).toBe('Name');
+  });
+});
+
+describe('sortButtonState — cycling behaviour', () => {
+  test('none → ascending: action adds ascending criterion', () => {
+    const state = sortButtonState('Colour', []);
+    expect(state.action.type).toBe('add');
+    expect(state.action.criterion.reverse).toBe(false);
+  });
+
+  test('ascending → descending: action adds descending criterion', () => {
+    const asc = { column: 'Colour', valueType: 'string', reverse: false, errorPosition: 1, blankPosition: 2 };
+    const state = sortButtonState('Colour', [asc]);
+    expect(state.action.type).toBe('add');
+    expect(state.action.criterion.reverse).toBe(true);
+  });
+
+  test('descending → none: action removes column from sort', () => {
+    const desc = { column: 'Colour', valueType: 'string', reverse: true, errorPosition: 1, blankPosition: 2 };
+    const state = sortButtonState('Colour', [desc]);
+    expect(state.action.type).toBe('remove');
+    expect(state.action.column).toBe('Colour');
+  });
+});
 
 // ---------------------------------------------------------------------------
 // Row-based mode

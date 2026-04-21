@@ -10,4 +10,12 @@ function init() {
       "scripts/row-group-highlighter.js"
     ]
   );
+
+  ClientSideResourceManager.addPaths(
+    "project/styles",
+    module,
+    [
+      "styles/row-group-highlighter.css"
+    ]
+  );
 }
